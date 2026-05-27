@@ -1,0 +1,35 @@
+spring:
+  application:
+    name: hr-platform
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/hr_platform}
+    username: ${SPRING_DATASOURCE_USERNAME:hr}
+    password: ${SPRING_DATASOURCE_PASSWORD:hr}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    enabled: true
+  data:
+    redis:
+      host: ${SPRING_REDIS_HOST:localhost}
+      port: ${SPRING_REDIS_PORT:6379}
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 20MB
+
+server:
+  port: ${SERVER_PORT:8080}
+
+app:
+  security:
+    jwt-secret: ${JWT_SECRET:change-me-change-me-change-me-change-me-32}
+    access-token-minutes: 30
+  storage:
+    local-root: ${LOCAL_STORAGE_ROOT:./storage}
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
